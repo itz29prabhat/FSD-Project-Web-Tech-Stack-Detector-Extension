@@ -1,0 +1,126 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Web Tech Stack Detector</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;600&family=Syne:wght@600;700;800&family=DM+Sans:wght@400;500;600&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+
+  <!-- ── Scan Overlay ──────────────────────────────────── -->
+  <div class="scan-overlay" id="scanOverlay">
+    <div class="scan-logo">
+      <div class="scan-icon-ring">
+        <div class="scan-icon-pulse"></div>
+        <span class="scan-icon-glyph">⚡</span>
+      </div>
+    </div>
+    <div class="scan-label">Scanning tech stack…</div>
+    <div class="scan-sub">Inspecting DOM · Scripts · Globals · Cookies</div>
+    <div class="scan-bar"><div class="scan-bar-fill"></div></div>
+  </div>
+
+  <!-- ── Error State ───────────────────────────────────── -->
+  <div class="error-screen" id="errorScreen" style="display:none">
+    <div class="error-icon">🚫</div>
+    <div class="error-title">Cannot Scan This Page</div>
+    <div class="error-msg" id="errorMsg">Navigate to a real website and try again.</div>
+    <button class="retry-btn" id="retryBtn">Try Again</button>
+  </div>
+
+  <!-- ── Main App ──────────────────────────────────────── -->
+  <div class="app" id="appShell" style="display:none">
+
+    <!-- Header -->
+    <header class="header">
+      <div class="header-brand">
+        <span class="brand-glyph">⚡</span>
+        <div class="brand-text">
+          <div class="brand-name">Stack Detector</div>
+          <div class="brand-url" id="brandUrl">—</div>
+        </div>
+      </div>
+      <div class="header-controls">
+        <button class="ctrl-btn" id="themeBtn" title="Toggle theme">◐</button>
+        <button class="ctrl-btn" id="refreshBtn" title="Re-scan">↺</button>
+      </div>
+    </header>
+
+    <!-- Stats Strip -->
+    <div class="stats-strip">
+      <div class="stat-pill" id="statTotal">
+        <span class="sp-num">0</span>
+        <span class="sp-lbl">Found</span>
+      </div>
+      <div class="stat-pill high">
+        <span class="sp-num" id="statHigh">0</span>
+        <span class="sp-lbl">High</span>
+      </div>
+      <div class="stat-pill medium">
+        <span class="sp-num" id="statMed">0</span>
+        <span class="sp-lbl">Med</span>
+      </div>
+      <div class="stat-pill low">
+        <span class="sp-num" id="statLow">0</span>
+        <span class="sp-lbl">Low</span>
+      </div>
+      <div class="stat-spacer"></div>
+      <div class="stat-pill suggestions" id="statSug">
+        <span class="sp-num" id="sugCount">0</span>
+        <span class="sp-lbl">Tips</span>
+      </div>
+    </div>
+
+    <!-- Tabs -->
+    <div class="tabs">
+      <button class="tab active" data-tab="stack">Tech Stack</button>
+      <button class="tab" data-tab="languages">Languages</button>
+      <button class="tab" data-tab="suggestions">Suggestions</button>
+    </div>
+
+    <!-- Category Filter (Stack tab only) -->
+    <div class="cat-bar" id="catBar"></div>
+
+    <!-- Tab Panels -->
+    <main class="panels">
+
+      <!-- Stack Panel -->
+      <div class="panel active" id="panelStack">
+        <div class="tech-grid" id="techGrid"></div>
+        <div class="empty-state" id="stackEmpty" style="display:none">
+          <span>🔍</span>
+          <p>No technologies detected in this category.</p>
+        </div>
+      </div>
+
+      <!-- Languages Panel -->
+      <div class="panel" id="panelLanguages">
+        <div class="lang-list" id="langList"></div>
+        <div class="empty-state" id="langEmpty" style="display:none">
+          <span>💬</span>
+          <p>No programming languages detected on this page.</p>
+        </div>
+      </div>
+
+      <!-- Suggestions Panel -->
+      <div class="panel" id="panelSuggestions">
+        <div class="sug-list" id="sugList"></div>
+      </div>
+
+    </main>
+
+    <!-- Footer -->
+    <footer class="footer">
+      <span id="scanMeta">—</span>
+      <span class="footer-sep">·</span>
+      <span>v2.0</span>
+    </footer>
+
+  </div>
+
+  <script src="popup.js"></script>
+</body>
+</html>

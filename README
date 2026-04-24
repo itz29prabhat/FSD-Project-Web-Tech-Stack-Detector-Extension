@@ -1,0 +1,104 @@
+# 🧠 Web Tech Stack Detector Extension
+
+## 📌 Overview
+
+The **Web Tech Stack Detector Extension** is a browser extension that analyzes websites and identifies the technologies used to build them.
+It helps developers quickly understand the frontend frameworks, libraries, and CMS (Content Management System) used in any website.
+
+---
+
+## 🎯 Objective
+
+* Detect frontend frameworks such as React, Angular, and Vue
+* Identify CMS platforms like WordPress and Shopify
+* Analyze webpage structure using DOM (Document Object Model)
+* Provide quick and accurate detection results
+
+---
+
+## 🚀 Features
+
+* 🔍 Real-time technology detection
+* ⚡ Fast and lightweight performance
+* 🎨 Clean and user-friendly popup interface
+* 🧠 Pattern-based detection logic
+* 🔒 Fully client-side (no external data sharing)
+
+---
+
+## 🛠️ Technologies Used
+
+* HTML (HyperText Markup Language)
+* CSS (Cascading Style Sheets)
+* JavaScript (JS)
+* Chrome Extension API (Application Programming Interface)
+* DOM (Document Object Model) Manipulation
+
+---
+
+## ⚙️ How It Works
+
+1. User opens any website
+2. Extension activates automatically
+3. Content script scans the webpage
+4. Extracts DOM elements and scripts
+5. Applies pattern detection logic
+6. Displays detected technologies in popup
+
+---
+
+## 🧠 Detection Logic
+
+The extension identifies technologies using pattern recognition:
+
+* `data-reactroot` → React (JavaScript Library)
+* `__NEXT_DATA__` → Next.js (React Framework)
+* `wp-content` → WordPress (CMS)
+* Script sources → Libraries like Bootstrap
+
+---
+
+## 📊 Output
+
+* Displays detected technologies
+* Shows results in real-time
+* Categorized and easy-to-read format
+
+---
+
+## ⚠️ Limitations
+
+* Cannot directly detect backend technologies or databases
+* Detection depends on visible scripts and patterns
+* Some technologies may be hidden or obfuscated
+
+---
+
+## 🚀 Future Scope
+
+* Improve detection accuracy
+* Add backend technology detection
+* Integrate AI (Artificial Intelligence) based analysis
+* Support more frameworks and tools
+
+---
+
+## 📚 References
+
+* Chrome Extension Documentation
+* MDN (Mozilla Developer Network) Web Docs
+* JavaScript Documentation
+* Research on web technology detection
+
+---
+
+## 👨‍💻 Author
+
+**Prabhat Ranjan**
+B.Tech CSE (Full Stack Development)
+
+---
+
+## ⭐ Conclusion
+
+This project demonstrates how pattern recognition and DOM analysis can be used to identify technologies used in modern websites efficiently.
